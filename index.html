@@ -90,16 +90,10 @@
 <!-- Live Interactive Widget Embed (Right Column) -->
 <div class="hero-calculator" id="calculator">
   <div class="calc-wrapper">
-    <iframe 
-      id="quote-widget-iframe"
-      src="./widget/index.html?v=3"
-      title="Cinderbelle Free Quote Calculator"
-      loading="lazy"
-      scrolling="no"
-      style="width: 100%; border: none; min-height: 615px; display: block;"
-    ></iframe>
+    <div id="instant-quote-widget"></div>
+<script src="https://www.instantquotepros.com/widget.js" data-business-id="biz_444df513" defer></script>
   </div>
-</div>
+</div>  
     </div>
   </section>
 
@@ -321,7 +315,7 @@
           <strong>✓ You're in our service area!</strong>
           Our teams operate weekly throughout your neighbourhood. 
           <div style="margin-top: 10px;">
-            <a href="#quote" style="display: inline-block; background: #166534; color: #ffffff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 13px;" onclick="document.querySelector('#quote, .calc-wrapper').scrollIntoView({behavior: 'smooth'})">
+            <a href="#calculator" style="display: inline-block; background: #166534; color: #ffffff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 13px;" onclick="event.preventDefault(); document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
               Calculate Your Price Above ↑
             </a>
           </div>
@@ -358,15 +352,6 @@
     </div>
   </div>
 </div>
-<script>
-  window.addEventListener("message", function (event) {
-    if (event.data && event.data.type === "RESIZE_CALCULATOR_IFRAME" && event.data.height) {
-      const iframe = document.getElementById("quote-widget-iframe");
-      if (iframe && event.data.height < 1200) {
-        iframe.style.height = event.data.height + "px";
-      }
-    }
-  });
-</script>
+
   </body>
 </html>
